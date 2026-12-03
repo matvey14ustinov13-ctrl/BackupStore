@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T01:56:28Z",
+  "generated_at": "2026-12-03T06:53:00Z",
   "apps": [
     {
       "name": "backup-team.github.io",
@@ -14,24 +14,24 @@
       },
       "topics": [],
       "latest_release": {
-        "tag_name": "2026.11.30",
-        "name": "Zynx Linux 2026.11.30",
-        "body": "",
-        "published_at": "2026-11-30T18:40:43Z",
-        "html_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/tag/2026.11.30",
+        "tag_name": "2026.12.02",
+        "name": "Zynx Linux 2026.12.02",
+        "body": "## Zynx Linux 2026.11.30\n\nAn Arch-based live medium with a graphical, offline installer written in **C + GTK3**\n— no Python, no terminal window, no network access during installation.\n\nThe installer copies the live system to the target disk, sets up GRUB for BIOS and\nUEFI and creates the user account.\n\n### What's inside\n\n- **Editions:** Niri Full, Niri Minimal, Console.\n- **Desktop:** Niri (Wayland tiling compositor) with Firefox, foot terminal, yazi\n  (Files), Celluloid (media player), fuzzel launcher and a Zynx wallpaper. No display\n  manager: the live session autologs `zynx` on tty1 and starts `niri-session`.\n- **Key bindings:** Mod+T terminal, Mod+E Files, Mod+F Firefox, Mod+D launcher,\n  Mod+I installer, Mod+Q close window.\n- **Login shell** for the new user: bash, zsh or fish.\n- Separate `/home` partition, configurable root size and an optional **swap file**\n  (0 / 2 / 4 / 8 GiB).\n- Formatting is OFF by default; the installer shows the exact partition plan before\n  writing anything.\n- **Make Zynx the default boot entry** switch (UEFI `BootOrder`).\n- **Magic SysRq (REISUB)** enabled on the live medium and in the installed system.\n- English interface and English installed system (`en_US.UTF-8`, keyboard `us`).\n- Priority fixes: `mkfs.ext4 -m 1`, fstrim of the target filesystems, install log\n  copied to `/var/log/zynx-install.log`, retry loop while waiting for partition\n  device nodes.\n\n### Download\n\nThe release is a **single 7z archive** (`zynx-2026.11.30-release.7z`, ~2 GiB) that\ncontains the ISO, its `.sha256` checksum, `README.md` (full bilingual guide) and\n`INSTALL.txt` (quick guide).\n\n- **Windows:** open with [7-Zip](https://www.7-zip.org/) or WinRAR, extract.\n- **Linux:** `7z x zynx-2026.11.30-release.7z` or `bsdtar -xf zynx-2026.11.30-release.7z`.\n- **macOS:** 7-Zip or [Keka](https://www.keka.io/).\n\nA plain ZIP would be larger than GitHub's 2 GiB per-asset limit, hence 7z.\n\n### Checksums\n\n```text\nzynx-2026.11.30-x86_64.iso  8b53b136585f9de6a40d4cdd03513215d10eacf001b6463c638e39a350818b6c  zynx-2026.11.30-x86_64.iso\nzynx-2026.11.30-release.7z  7ca4bbcae12ef385f7a198e8beb565be52d5e3d4a2433ccc2ce5ecd1ec74e04b  zynx-2026.11.30-release.7z\n```\n\n### Requirements\n\n- x86_64, 2 GiB RAM, 12 GiB disk (16 GiB recommended).\n- UEFI or BIOS; **Secure Boot must be disabled** (the medium is not signed).\n- USB drive of 4 GB or more, or a virtual machine.\n\n### Quick start\n\n1. Extract the 7z archive and verify the ISO (`sha256sum -c ...` on Linux, `Get-FileHash`\n   on Windows), write the ISO with `dd` or Rufus (DD mode).\n2. Boot the medium; the live session starts the Niri desktop automatically.\n3. Run **Install Zynx Linux** from the desktop or press `Mod+I`.\n4. Choose Niri Full / Niri Minimal / Console, shell, disk, user account, settings;\n   review the summary and type the confirmation word.\n5. Install, remove the medium and reboot.\n\nSource code: [`zynx/source`](https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/tree/main/zynx/source) ·\nProject page: https://matvey14ustinov13-ctrl.github.io/backup-team.github.io/zynx/\n\nLicense: GPL v3 (Arch Linux packages and the Linux kernel keep their own licenses).\n\n---\n\n## Zynx Linux 2026.11.30\n\nОбраз на базе Arch Linux с графическим установщиком на C + GTK3\n(без Python и терминала). Установщик копирует live-систему на диск,\nнастраивает GRUB для BIOS и UEFI и создаёт учётную запись пользователя.\n\n### Что внутри\n\n- **Редакции:** Niri Full, Niri Minimal, Console.\n- **Рабочий стол:** Niri (тайловый Wayland-композитор) с Firefox, терминалом\n  foot, файловым менеджером yazi, плеером Celluloid, лаунчером fuzzel и обоями\n  Zynx. Дисплейменеджер не нужен: live-сессия автоматически логинится как `zynx`\n  на tty1 и стартует `niri-session`.\n- Горячие клавиши Niri: Mod+T терминал, Mod+E Files, Mod+F Firefox, Mod+D лаунчер,\n  Mod+I установщик, Mod+Q закрыть окно.\n- Оболочка для нового пользователя: bash, zsh или fish; отдельный `/home`,\n  swap-файл 0/2/4/8 ГиБ; форматирование выключено по умолчанию.\n- Опциональный переключатель «сделать Zynx системой по умолчанию» (UEFI `BootOrder`),\n  Magic SysRq (REISUB).\n- Интерфейс и установленная система — на английском (`en_US.UTF-8`, клавиатура `us`).\n\n### Загрузка\n\nРелиз — один архив **7z** (`zynx-2026.11.30-release.7z`, ~2 ГиБ) со ISO,\nконтрольной суммой `.sha256`, `README.md` (полное двуязычное руководство)\nи `INSTALL.txt` (краткое руководство).\n\n### Проверка и запись на USB\n\n- Проверьте SHA256: `sha256sum -c zynx-2026.11.30-x86_64.iso.sha256`\n  (Linux) или `Get-FileHash ... -Algorithm SHA256` (Windows).\n- Запишите образ: `sudo dd ...` (Linux) или Rufus в DD-режиме (Windows).\n\n### Требования\n\n- 64-битный ПК, 2 ГиБ ОЗУ, 12 ГиБ на диске (16 ГиБ рекомендуется).\n- UEFI или BIOS; Secure Boot должен быть отключён.\n- USB-флешка от 4 ГБ или виртуальная машина.\n\n### Быстрый старт\n\n1. Распакуйте 7z-архив, проверьте ISO, запишите на USB.\n2. Загрузитесь с носителя; live-сессия стартует Niri автоматически.\n3. Запустите **Install Zynx Linux** (или Mod+I).\n4. Выберите редакцию, оболочку, диск, пользователя; подтвердите установку.\n5. Удалите носитель и перезагрузитесь.\n\nSource code: [`zynx/source`](https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/tree/main/zynx/source) ·\nProject page: https://matvey14ustinov13-ctrl.github.io/backup-team.github.io/zynx/\n\nLicense: GPL v3 (Arch Linux packages and the Linux kernel keep their own licenses).\n",
+        "published_at": "2026-12-02T17:35:21Z",
+        "html_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/tag/2026.12.02",
         "prerelease": false,
         "assets": [
           {
             "name": "SHA256SUMS.txt",
-            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.11.30/SHA256SUMS.txt",
+            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.02/SHA256SUMS.txt",
             "content_type": "text/plain; charset=utf-8",
             "size": 95
           },
           {
             "name": "zynx-2026.11.30-release.7z",
-            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.11.30/zynx-2026.11.30-release.7z",
+            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.02/zynx-2026.11.30-release.7z",
             "content_type": "application/x-compressed",
-            "size": 2118501942
+            "size": 2118501943
           }
         ]
       }
