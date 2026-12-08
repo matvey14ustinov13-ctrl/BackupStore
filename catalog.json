@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T01:45:17Z",
+  "generated_at": "2026-12-08T18:00:27Z",
   "apps": [
     {
       "name": "backup-team.github.io",
@@ -14,48 +14,48 @@
       },
       "topics": [],
       "latest_release": {
-        "tag_name": "2026.12.07",
-        "name": "Zynx Linux 2026.12.07",
-        "body": "# Zynx Linux 2026.12.07 — release notes\n\nAn Arch-based **installation medium** with a graphical, offline installer written\nin **C + GTK3**. The medium boots straight into the installer inside the Cage\nkiosk compositor: there is no live desktop, no live user and no live root console.\n\n## Highlights\n\n- **Install-only medium.** Boots directly into the graphical installer.\n- **Fixed:** the installer no longer fails with “Could not find vmlinuz-linux in\n  the installation medium” when the ISO is booted with `copytoram` or when\n  `/run/archiso/bootmnt` is not available. It now also uses the running kernel at\n  `/usr/lib/modules/<kver>/vmlinuz` and can mount the ISO by its `ZYNX` label.\n- **Locales reduced to English and Russian.** `en_US.UTF-8` (default) and\n  `ru_RU.UTF-8`; Chinese, Japanese, Korean and Brazilian Portuguese are removed,\n  together with `noto-fonts-cjk`.\n- **Desktop polish (Niri):**\n  - rounded windows with a focus ring, thin borders, soft shadows, gaps and\n    smooth animations;\n  - dark Catppuccin-style themes for **foot**, **fuzzel** and **yazi**;\n  - **Papirus** icon theme and Lucide-based Zynx icons;\n  - **JetBrains Mono** and **JetBrains Mono Nerd Font**.\n- **Screen locking:** `swaylock` + `swayidle`. `Mod+L` or `Mod+Escape` locks\n  immediately; idle lock after 5 minutes, lock before sleep, monitors off after 10.\n- **Modern shell tools:** `ls` → **eza**, `cat` → **bat**, `cd` → **zoxide**\n  configured for bash, zsh and fish.\n- Installer and CLI language lists updated to English/Russian only.\n\n## Image\n\n- File: `zynx-2026.12.07-x86_64.iso`\n- Size: 2,187,821,056 bytes (2.04 GiB)\n- SHA256: `5dc2fdf8534ab9e75ff25a2bbc8f0ab6ca67745c8b297b264d94b457baf1eb8a`\n- Packages: 173\n- Kernel: 7.3.6.arch1-2 (official Arch `linux` package)\n\n## Archive layout\n\nBecause the ISO is larger than GitHub's 2 GiB per-asset limit, the release is a\n**split 7z archive**:\n\n```\nzynx-2026.12.07-release.7z.001\nzynx-2026.12.07-release.7z.002\n```\n\nExtract with 7-Zip/WinRAR (Windows) or `7z x zynx-2026.12.07-release.7z.001`\n(Linux, package `7zip`). The archive contains:\n\n- `zynx-2026.12.07-x86_64.iso`\n- `zynx-2026.12.07-x86_64.iso.sha256`\n- `README.md` — full bilingual guide\n- `INSTALL.txt` — short bilingual guide\n- `SHA256SUMS.txt` — checksums of the archive contents\n\n## Upgrading from an earlier build\n\nThe installed system is a normal Arch Linux system. Update it with\n`sudo pacman -Syu`. There is no in-place upgrade from an older Zynx ISO.\n\n## Known issues\n\n- Secure Boot must be disabled; the medium is not signed.\n- NVIDIA proprietary drivers are not preinstalled; the image targets AMD with\n  Intel/Nouveau fallbacks (Mesa, Vulkan, VA-API).\n",
-        "published_at": "2026-12-07T15:31:32Z",
-        "html_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/tag/2026.12.07",
+        "tag_name": "2026.12.08.1",
+        "name": "Zynx Linux 2026.12.08.1 — terminal font fix",
+        "body": "# Zynx Linux 2026.12.08.1 — terminal font fix\n\nRevision of the first working release. The only change is the default\nterminal configuration: text in **foot** no longer comes out tiny, cramped or\noverlapping.\n\n**Это ревизия первого рабочего релиза.** Единственное изменение — конфиг\nтерминала по умолчанию: текст в **foot** больше не выходит мелким, сжатым или\nнаезжающим друг на друга.\n\n---\n\n## What was wrong\n\nThe shipped `~/.config/foot/foot.ini` had three problems at once:\n\n| Line | Problem |\n|---|---|\n| `font=JetBrainsMono Nerd Font:size=11` | a single family with no fallback — if fontconfig resolved anything else, foot kept sizing cells from the *primary* font, so glyphs were squeezed into cells that were too narrow |\n| `dpi-aware=no` | pinned the font to 96 DPI. On a HiDPI panel or with a Niri output scale this renders the text physically too small, which reads as “squashed” |\n| `letter-spacing=0` | a pixel-level override that served no purpose and could shift cells |\n\n## What changed in `foot.ini`\n\n```ini\n[main]\nterm=foot\nfont=JetBrainsMono Nerd Font Mono:size=11, JetBrains Mono:size=11, monospace:size=11\nline-height=1.2\npad=16x16\ndpi-aware=yes\n```\n\n- **`… Nerd Font Mono`** — the single-width variant of the patched family. The\n  plain `Nerd Font` variant has double-width icons and the `Propo` variant is\n  proportional; in a cell grid the proportional face is what makes text overlap.\n- **Explicit fallbacks** — `JetBrains Mono` and `monospace` guarantee that a\n  monospaced face is always used, even if the Nerd Font package is ever removed.\n- **`dpi-aware=yes`** — foot now honours the real DPI, so the text keeps the same\n  physical size on 96 DPI panels, HiDPI panels and scaled outputs.\n- **`letter-spacing` removed** — back to the default metrics.\n\nI verified the font resolution against the actual image: the ISO contains 171\nTTF files, and `fc-match 'JetBrainsMono Nerd Font Mono'` resolves to\n`JetBrainsMonoNerdFontMono-Regular.ttf` with `spacing=100` (monospaced).\n\n## Fix an existing install without reinstalling\n\nOn an installed system the same result is two edits away:\n\n```bash\nsed -i 's|^font=.*|font=JetBrainsMono Nerd Font Mono:size=11, JetBrains Mono:size=11, monospace:size=11|;\n        s|^dpi-aware=.*|dpi-aware=yes|;\n        /^letter-spacing=/d' ~/.config/foot/foot.ini\n```\n\nClose the terminal (`Mod+Q`) and open it again (`Mod+T`). Reinstalling is only\nneeded if you want the fixed default in a fresh `/etc/skel`.\n\n## Image\n\n- File: `zynx-2026.12.08.1-x86_64.iso`\n- Size: 2,187,821,056 bytes (2.04 GiB)\n- SHA256: `bf3c1cd3da7415f29c3b089b6d986d8a48de6577e11d996a1d780d684218e2be`\n- Kernel: `linux 7.3.7.arch1-1`, packages in the profile: 173\n- Version recorded inside the image (`.disk/info`): `2026.12.08.1`\n- Boot: hybrid image — syslinux for BIOS, systemd-boot for UEFI\n\n## Archive layout\n\nThe ISO is larger than GitHub's 2 GiB per-asset limit, so the release is a\n**split 7z archive**:\n\n```\nzynx-2026.12.08.1-release.7z.001   1,992,294,400 bytes\nzynx-2026.12.08.1-release.7z.002     182,223,278 bytes\nzynx-2026.12.08.1-release.7z.sha256  checksums of both volumes\n```\n\nDownload **both** volumes into one folder and extract the first one:\n`7z x zynx-2026.12.08.1-release.7z.001` (package `7zip` on Arch, `p7zip-full` on\nDebian/Ubuntu) or 7-Zip/WinRAR on Windows. The archive contains the ISO, its\n`.sha256`, `README.md` (full bilingual guide), `INSTALL.txt` (short guide) and\n`SHA256SUMS.txt`.\n\nVerify before writing:\n\n```bash\nsha256sum -c zynx-2026.12.08.1-x86_64.iso.sha256\n```\n\n```powershell\nGet-FileHash .\\zynx-2026.12.08.1-x86_64.iso -Algorithm SHA256\n```\n\n## Known issues\n\n- **Secure Boot must be disabled**; the medium is not signed.\n- **NVIDIA proprietary drivers are not preinstalled** (AMD-focused, with Intel\n  and Nouveau/Mesa fallbacks).\n- **The firmware boot order is not touched** unless you enable “Make Zynx the\n  default boot entry” in the installer; pick `ZYNX` in the firmware boot menu\n  (F12/F11/Esc) if Windows keeps booting first.\n- An extra `UEFI OS` boot entry is normal — it is the removable-path copy of\n  GRUB (`\\EFI\\BOOT\\BOOTX64.EFI`).\n- Niri has no panel and no desktop icons by design: an empty wallpaper is the\n  normal idle state of the session.\n",
+        "published_at": "2026-12-08T05:26:21Z",
+        "html_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/tag/2026.12.08.1",
         "prerelease": false,
         "assets": [
           {
             "name": "INSTALL.txt",
-            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.07/INSTALL.txt",
+            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.08.1/INSTALL.txt",
             "content_type": "text/plain; charset=utf-8",
             "size": 7421
           },
           {
             "name": "README.md",
-            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.07/README.md",
+            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.08.1/README.md",
             "content_type": "application/octet-stream",
             "size": 10195
           },
           {
             "name": "SHA256SUMS.txt",
-            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.07/SHA256SUMS.txt",
+            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.08.1/SHA256SUMS.txt",
             "content_type": "text/plain; charset=utf-8",
-            "size": 247
+            "size": 249
           },
           {
-            "name": "zynx-2026.12.07-release.7z.001",
-            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.07/zynx-2026.12.07-release.7z.001",
+            "name": "zynx-2026.12.08.1-release.7z.001",
+            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.08.1/zynx-2026.12.08.1-release.7z.001",
             "content_type": "application/octet-stream",
             "size": 1992294400
           },
           {
-            "name": "zynx-2026.12.07-release.7z.002",
-            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.07/zynx-2026.12.07-release.7z.002",
+            "name": "zynx-2026.12.08.1-release.7z.002",
+            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.08.1/zynx-2026.12.08.1-release.7z.002",
             "content_type": "application/octet-stream",
-            "size": 182031957
+            "size": 182223278
           },
           {
-            "name": "zynx-2026.12.07-release.7z.sha256",
-            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.07/zynx-2026.12.07-release.7z.sha256",
+            "name": "zynx-2026.12.08.1-release.7z.sha256",
+            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.08.1/zynx-2026.12.08.1-release.7z.sha256",
             "content_type": "application/octet-stream",
-            "size": 194
+            "size": 198
           }
         ]
       }
