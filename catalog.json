@@ -1,49 +1,61 @@
 {
-  "generated_at": "2026-12-07T07:38:47Z",
+  "generated_at": "2026-12-08T01:45:17Z",
   "apps": [
     {
       "name": "backup-team.github.io",
       "full_name": "matvey14ustinov13-ctrl/backup-team.github.io",
       "description": "",
       "html_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io",
-      "updated_at": "2026-11-20T18:18:10Z",
-      "stargazers_count": 0,
+      "updated_at": "2026-12-07T15:24:05Z",
+      "stargazers_count": 1,
       "archived": false,
       "license": {
         "spdx_id": ""
       },
       "topics": [],
       "latest_release": {
-        "tag_name": "2026.12.05",
-        "name": "Zynx Linux 2026.12.05",
-        "body": "## Zynx Linux 2026.12.05 — install-only medium\n\nThis release turns Zynx into a pure **installation medium**. The ISO boots\nstraight into the graphical installer (C + GTK3) inside the **Cage** kiosk\ncompositor on tty1. There is **no live desktop, no live user and no tty3 root\nconsole** anymore.\n\n### Changes\n\n- Boot flow: root autologin on tty1 → `/root/.bash_profile` → `cage -s -- /usr/local/bin/zynx-gui`.\n  If the installer exits, the fallback root shell can relaunch it with `zcage`.\n- Removed the entire live-session layer (`/etc/zynx-live`, live user `zynx`,\n  live sudoers, tty3 service, live profile scripts).\n- The installed system keeps the **Niri** Wayland desktop (no display manager):\n  the user logs in on tty1 and the login shell starts `niri-session`.\n- Removed the development/debug harness (QEMU/OCR/GDM helper scripts, Rufus,\n  Visual Studio project, launch batches).\n- Fixed the GUI welcome text: “Niri desktop” instead of the stale “GNOME desktop”.\n- Added packages `cage` and `zenity`; renamed the medium initramfs drop-in to\n  `zynx-medium.conf`.\n- Updated README, release guide, INSTALL.txt and the project page.\n\n### Исправления (русский)\n\n- ISO загружается сразу в графический установщик внутри Cage; живого рабочего\n  стола, live-пользователя и root-консоли на tty3 больше нет.\n- Если установщик завершился — `zcage` в запасной root-консоли запускает его снова.\n- Установленная система использует Niri (Wayland) без дисплей-менеджера.\n- Удалён dev-харнесс (QEMU/OCR/GDM-скрипты, Rufus, VS-проект, bat-файлы).\n- Исправлен устаревший текст «GNOME desktop» → «Niri desktop».\n- Добавлены `cage` и `zenity`; initramfs drop-in переименован в `zynx-medium.conf`.\n\n### Checksums\n\n```\nSHA256 (zynx-2026.12.05-x86_64.iso) = 942c79d1c50c04baad7d07f7f71cce79ced3a36d6411cfd4ca0e94da6544d508\n```\n\nThe ISO is 2.07 GiB, above GitHub's 2 GiB per-asset limit, so it is published\nas a single 7z archive (or split ZIP volumes if the archive exceeds the limit).\nDownload all archive files into one folder and extract them together.\n\nОбраз весит 2.07 ГиБ (больше лимита GitHub 2 ГиБ), поэтому публикуется одним\n7z-архивом (или томами split-ZIP). Скачайте все файлы в одну папку и распакуйте.\n",
-        "published_at": "2026-12-05T16:21:18Z",
-        "html_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/tag/2026.12.05",
+        "tag_name": "2026.12.07",
+        "name": "Zynx Linux 2026.12.07",
+        "body": "# Zynx Linux 2026.12.07 — release notes\n\nAn Arch-based **installation medium** with a graphical, offline installer written\nin **C + GTK3**. The medium boots straight into the installer inside the Cage\nkiosk compositor: there is no live desktop, no live user and no live root console.\n\n## Highlights\n\n- **Install-only medium.** Boots directly into the graphical installer.\n- **Fixed:** the installer no longer fails with “Could not find vmlinuz-linux in\n  the installation medium” when the ISO is booted with `copytoram` or when\n  `/run/archiso/bootmnt` is not available. It now also uses the running kernel at\n  `/usr/lib/modules/<kver>/vmlinuz` and can mount the ISO by its `ZYNX` label.\n- **Locales reduced to English and Russian.** `en_US.UTF-8` (default) and\n  `ru_RU.UTF-8`; Chinese, Japanese, Korean and Brazilian Portuguese are removed,\n  together with `noto-fonts-cjk`.\n- **Desktop polish (Niri):**\n  - rounded windows with a focus ring, thin borders, soft shadows, gaps and\n    smooth animations;\n  - dark Catppuccin-style themes for **foot**, **fuzzel** and **yazi**;\n  - **Papirus** icon theme and Lucide-based Zynx icons;\n  - **JetBrains Mono** and **JetBrains Mono Nerd Font**.\n- **Screen locking:** `swaylock` + `swayidle`. `Mod+L` or `Mod+Escape` locks\n  immediately; idle lock after 5 minutes, lock before sleep, monitors off after 10.\n- **Modern shell tools:** `ls` → **eza**, `cat` → **bat**, `cd` → **zoxide**\n  configured for bash, zsh and fish.\n- Installer and CLI language lists updated to English/Russian only.\n\n## Image\n\n- File: `zynx-2026.12.07-x86_64.iso`\n- Size: 2,187,821,056 bytes (2.04 GiB)\n- SHA256: `5dc2fdf8534ab9e75ff25a2bbc8f0ab6ca67745c8b297b264d94b457baf1eb8a`\n- Packages: 173\n- Kernel: 7.3.6.arch1-2 (official Arch `linux` package)\n\n## Archive layout\n\nBecause the ISO is larger than GitHub's 2 GiB per-asset limit, the release is a\n**split 7z archive**:\n\n```\nzynx-2026.12.07-release.7z.001\nzynx-2026.12.07-release.7z.002\n```\n\nExtract with 7-Zip/WinRAR (Windows) or `7z x zynx-2026.12.07-release.7z.001`\n(Linux, package `7zip`). The archive contains:\n\n- `zynx-2026.12.07-x86_64.iso`\n- `zynx-2026.12.07-x86_64.iso.sha256`\n- `README.md` — full bilingual guide\n- `INSTALL.txt` — short bilingual guide\n- `SHA256SUMS.txt` — checksums of the archive contents\n\n## Upgrading from an earlier build\n\nThe installed system is a normal Arch Linux system. Update it with\n`sudo pacman -Syu`. There is no in-place upgrade from an older Zynx ISO.\n\n## Known issues\n\n- Secure Boot must be disabled; the medium is not signed.\n- NVIDIA proprietary drivers are not preinstalled; the image targets AMD with\n  Intel/Nouveau fallbacks (Mesa, Vulkan, VA-API).\n",
+        "published_at": "2026-12-07T15:31:32Z",
+        "html_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/tag/2026.12.07",
         "prerelease": false,
         "assets": [
           {
             "name": "INSTALL.txt",
-            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.05/INSTALL.txt",
+            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.07/INSTALL.txt",
             "content_type": "text/plain; charset=utf-8",
-            "size": 6550
+            "size": 7421
           },
           {
             "name": "README.md",
-            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.05/README.md",
+            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.07/README.md",
             "content_type": "application/octet-stream",
-            "size": 9184
+            "size": 10195
           },
           {
             "name": "SHA256SUMS.txt",
-            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.05/SHA256SUMS.txt",
+            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.07/SHA256SUMS.txt",
             "content_type": "text/plain; charset=utf-8",
-            "size": 95
+            "size": 247
           },
           {
-            "name": "zynx-2026.12.05-release.7z",
-            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.05/zynx-2026.12.05-release.7z",
-            "content_type": "application/x-compressed",
-            "size": 2122409494
+            "name": "zynx-2026.12.07-release.7z.001",
+            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.07/zynx-2026.12.07-release.7z.001",
+            "content_type": "application/octet-stream",
+            "size": 1992294400
+          },
+          {
+            "name": "zynx-2026.12.07-release.7z.002",
+            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.07/zynx-2026.12.07-release.7z.002",
+            "content_type": "application/octet-stream",
+            "size": 182031957
+          },
+          {
+            "name": "zynx-2026.12.07-release.7z.sha256",
+            "browser_download_url": "https://github.com/matvey14ustinov13-ctrl/backup-team.github.io/releases/download/2026.12.07/zynx-2026.12.07-release.7z.sha256",
+            "content_type": "application/octet-stream",
+            "size": 194
           }
         ]
       }
